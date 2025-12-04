@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-money-check-alt me-2"></i>Fee Renewals Due</h2>
+</div>
+
+<!-- 1. Date Filter Section -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body bg-light">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">From Date:</label>
+                <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">To Date:</label>
+                <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-filter me-2"></i> Apply Filter
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 2. The Renewal List -->
+<div class="card shadow">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-danger text-white">
+                <tr>
+                    <th>Due Date</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                <tr>
+                    <!-- Shows date in Red -->
+                    <td class="fw-bold text-danger">{{ enrollment.end_date }}</td>
+                    <td>
+                        <span class="fw-bold">{{ enrollment.student.name }}</span><br>
+                        <small class="text-muted">{{ enrollment.student.phone }}</small>
+                    </td>
+                    <td>{{ enrollment.course.name }}</td>
+                    <td>
+                        {% if enrollment.end_date < today %}
+                            <span class="badge bg-danger">Overdue</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Due Soon</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'student_detail' enrollment.student.pk %}" class="btn btn-sm btn-outline-dark">
+                            View Profile
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center p-5 text-muted">
+                        <h4><i class="fas fa-check-circle text-success me-2"></i>No renewals found!</h4>
+                        <p>Try changing the date range above.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

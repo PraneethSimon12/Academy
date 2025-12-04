@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card border-danger shadow">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h5>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead">Are you sure you want to delete <strong>{{ student.name }}</strong>?</p>
+                
+                <div class="alert alert-warning text-start">
+                    <small>
+                        <i class="fas fa-info-circle"></i> 
+                        This action cannot be undone. It will also delete all <strong>Enrollment</strong> and <strong>Attendance</strong> records associated with this student.
+                    </small>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <a href="{% url 'student_list' %}" class="btn btn-secondary me-2">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
